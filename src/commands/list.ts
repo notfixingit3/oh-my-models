@@ -30,7 +30,9 @@ export function listCommand(options: ListOptions = {}): void {
   log.title('Agent Models')
   console.log(`${colors.muted('Config:')} ${colors.dim(config.path)}`)
   if (config.isLegacy) {
-    log.warn('You are using the legacy filename (oh-my-opencode.jsonc). Consider renaming to oh-my-openagent.jsonc.')
+    log.warn(
+      'You are using the legacy filename (oh-my-opencode.jsonc). Consider renaming to oh-my-openagent.jsonc.'
+    )
   }
   log.blank()
 
@@ -51,14 +53,16 @@ export function listCommand(options: ListOptions = {}): void {
       colors.model(model),
     ])
 
-    console.log(renderTable({
-      title: 'Agents',
-      columns: [
-        { header: 'Agent', width: 22 },
-        { header: 'Model', width: 48 },
-      ],
-      rows,
-    }))
+    console.log(
+      renderTable({
+        title: 'Agents',
+        columns: [
+          { header: 'Agent', width: 22 },
+          { header: 'Model', width: 48 },
+        ],
+        rows,
+      })
+    )
     log.blank()
   }
 
@@ -68,14 +72,16 @@ export function listCommand(options: ListOptions = {}): void {
       colors.model(model),
     ])
 
-    console.log(renderTable({
-      title: 'Categories',
-      columns: [
-        { header: 'Category', width: 22 },
-        { header: 'Model', width: 48 },
-      ],
-      rows,
-    }))
+    console.log(
+      renderTable({
+        title: 'Categories',
+        columns: [
+          { header: 'Category', width: 22 },
+          { header: 'Model', width: 48 },
+        ],
+        rows,
+      })
+    )
     log.blank()
   }
 

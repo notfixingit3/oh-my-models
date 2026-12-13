@@ -70,6 +70,7 @@ Run `./scripts/beta-setup.sh --help` to see all options.
 **Manual workflow (for developers):**
 
 1. Clone + build:
+
    ```bash
    git clone https://github.com/notfixingit3/oh-my-models.git
    cd oh-my-models

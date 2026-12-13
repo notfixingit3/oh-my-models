@@ -14,9 +14,15 @@ export function presetsCommand(): void {
   }
 
   console.log(colors.bold('Usage examples:'))
-  console.log(`  ${colors.primary('oh-my-models use mixed')}     ${colors.dim('# Smart role-based allocation')}`)
-  console.log(`  ${colors.primary('oh-my-models use claude')}    ${colors.dim('# Maximum reasoning quality')}`)
-  console.log(`  ${colors.primary('oh-my-models use fast')}      ${colors.dim('# Speed & low cost')}`)
+  console.log(
+    `  ${colors.primary('oh-my-models use mixed')}     ${colors.dim('# Smart role-based allocation')}`
+  )
+  console.log(
+    `  ${colors.primary('oh-my-models use claude')}    ${colors.dim('# Maximum reasoning quality')}`
+  )
+  console.log(
+    `  ${colors.primary('oh-my-models use fast')}      ${colors.dim('# Speed & low cost')}`
+  )
   log.blank()
 
   log.hint('You can also use aliases: opus, sonnet, gpt5, mix, cheap, etc.')

@@ -24,7 +24,7 @@ export function renderTable({ columns, rows, title }: TableOptions): string {
     const headerLen = col.header.length
     const maxRowLen = Math.max(
       0,
-      ...rows.map((row) => (row[i] ?? '').replace(/\x1b\[[0-9;]*m/g, '').length)
+      ...rows.map(row => (row[i] ?? '').replace(/\x1b\[[0-9;]*m/g, '').length)
     )
     const preferred = col.width ?? Math.max(headerLen, maxRowLen)
     return Math.min(preferred, 60) // safety cap for very long model names
@@ -33,7 +33,16 @@ export function renderTable({ columns, rows, title }: TableOptions): string {
   // Title
   if (title) {
     lines.push(colors.bold(colors.primary(title)))
-    lines.push(colors.muted('─'.repeat(Math.min(80, widths.reduce((a, b) => a + b + 3, 0)))))
+    lines.push(
+      colors.muted(
+        '─'.repeat(
+          Math.min(
+            80,
+            widths.reduce((a, b) => a + b + 3, 0)
+          )
+        )
+      )
+    )
   }
 
   // Header
@@ -45,7 +54,9 @@ export function renderTable({ columns, rows, title }: TableOptions): string {
     .join(colors.muted(' │ '))
 
   lines.push(headerRow)
-  lines.push(colors.muted('─'.repeat(Math.min(100, headerRow.replace(/\x1b\[[0-9;]*m/g, '').length))))
+  lines.push(
+    colors.muted('─'.repeat(Math.min(100, headerRow.replace(/\x1b\[[0-9;]*m/g, '').length)))
+  )
 
   // Data rows
   for (const row of rows) {
@@ -86,7 +97,7 @@ export function renderKeyValueList(
     lines.push(colors.bold(colors.primary(title)))
   }
 
-  const maxKey = Math.max(...items.map((i) => i.key.length))
+  const maxKey = Math.max(...items.map(i => i.key.length))
 
   for (const { key, value, colorValue } of items) {
     const paddedKey = key.padEnd(maxKey)

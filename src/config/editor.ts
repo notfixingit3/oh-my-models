@@ -91,11 +91,9 @@ export function setAgentModel(
   // Normalize: if the agent currently exists as a plain string, keep it a string for minimal diff.
   // Otherwise create proper object form so users can later add temperature etc.
   const currentEntry = (config.data.agents as AgentsSection | undefined)?.[agentName]
-  const useObjectForm = currentEntry == null || (typeof currentEntry === 'object')
+  const useObjectForm = currentEntry == null || typeof currentEntry === 'object'
 
-  const jsonPath = useObjectForm
-    ? ['agents', agentName, 'model']
-    : ['agents', agentName]
+  const jsonPath = useObjectForm ? ['agents', agentName, 'model'] : ['agents', agentName]
 
   const edits = modify(config.raw, jsonPath, model, {
     formattingOptions: {
@@ -130,11 +128,7 @@ export function setAllAgentModels(
   let anyChanged = false
 
   for (const agent of agentsToSet) {
-    const result = setAgentModel(
-      { ...config, raw: currentRaw },
-      agent,
-      model
-    )
+    const result = setAgentModel({ ...config, raw: currentRaw }, agent, model)
     if (result.changed) {
       currentRaw = result.newRaw
       anyChanged = true
@@ -161,11 +155,7 @@ export function applyPreset(
   const touched: string[] = []
 
   for (const [agent, model] of Object.entries(presetModels)) {
-    const result = setAgentModel(
-      { ...config, raw: currentRaw },
-      agent,
-      model
-    )
+    const result = setAgentModel({ ...config, raw: currentRaw }, agent, model)
     if (result.changed) {
       currentRaw = result.newRaw
       anyChanged = true

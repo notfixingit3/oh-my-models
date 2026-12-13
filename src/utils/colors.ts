@@ -30,11 +30,11 @@ const colorMap = {
   preset: pc.greenBright,
   // Yellow for safety/warning labels
   yellow: pc.yellow,
-} as const;
+} as const
 
-export const colors = colorMap;
+export const colors = colorMap
 
-export type ColorName = keyof typeof colorMap;
+export type ColorName = keyof typeof colorMap
 
 /**
  * Simple status symbols for beautiful output.

@@ -53,7 +53,9 @@ export function useCommand(presetName: string): void {
   writeConfig(config.path, result.newRaw)
 
   log.success(`Applied preset ${colors.bold(colors.preset(preset.name))}`)
-  log.success(`${colors.warning('Safety:')} A timestamped backup of your previous config was created.`)
+  log.success(
+    `${colors.warning('Safety:')} A timestamped backup of your previous config was created.`
+  )
   log.hint(`Look for files like: ${colors.dim(config.path + '.bak.*')}`)
   console.log(colors.dim(`  ${preset.description}`))
   log.blank()
@@ -61,7 +63,9 @@ export function useCommand(presetName: string): void {
   if (result.agentsTouched.length > 0) {
     console.log(colors.muted('  Updated agents:'))
     for (const agent of result.agentsTouched) {
-      console.log(`    ${symbols.arrow} ${colors.agent(agent)} → ${colors.model(preset.models[agent])}`)
+      console.log(
+        `    ${symbols.arrow} ${colors.agent(agent)} → ${colors.model(preset.models[agent])}`
+      )
     }
   }
 
