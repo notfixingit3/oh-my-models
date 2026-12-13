@@ -203,7 +203,7 @@ export function writeConfig(configPath: string, newRaw: string): void {
       // We use the already-imported synchronous functions.
       const existing = readFileSync(configPath, 'utf-8')
       writeFileSync(backupPath, existing, 'utf-8')
-    } catch (err) {
+    } catch {
       // If we can't even create a backup, we still proceed with the write
       // but we should surface this somehow (for now we silently continue).
       // In a future version we could log this.
