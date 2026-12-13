@@ -1,5 +1,9 @@
 # TODO
 
+## Project future (decide first)
+
+- **Rethink whether oh-my-models is still needed (Dec 12, 2026).** OpenCode 2 is out, and the daily setup now uses oh-my-opencode-slim instead of this plugin. Decide whether to port it to OpenCode 2, fold what's useful into the oh-my-opencode-slim setup, or archive the repo. Hold new feature work and the items below until this is settled.
+
 ## Revisit later (Dec 12, 2026)
 
 - **Dependabot #2: `@types/node` 22.19.19 -> 26.6.11 (major).** Held. Node typings should track the oldest supported Node runtime; v26 would expose APIs that don't exist on Node 22 and could mask compatibility bugs. Revisit when the minimum supported Node version is raised. The `^22` range in `package.json` is unchanged.
