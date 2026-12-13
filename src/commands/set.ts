@@ -7,7 +7,10 @@ export function setCommand(agent: string, model: string): void {
   if (!agent || !model) {
     // This path is now mostly for programmatic use.
     // From the CLI, missing args fall back to the interactive picker.
-    printError('Both agent and model are required for direct usage.', 'Tip: Run "oh-my-models set" with no arguments for an interactive picker.')
+    printError(
+      'Both agent and model are required for direct usage.',
+      'Tip: Run "oh-my-models set" with no arguments for an interactive picker.'
+    )
     process.exitCode = 1
     return
   }
@@ -49,6 +52,8 @@ export function setCommand(agent: string, model: string): void {
 
   // Backups are created automatically by writeConfig
   const backupPath = `${config.path}.bak.*`
-  log.success(`${colors.warning('Safety:')} A timestamped backup of your previous config was created.`)
+  log.success(
+    `${colors.warning('Safety:')} A timestamped backup of your previous config was created.`
+  )
   log.hint(`Look for files matching: ${colors.dim(backupPath)}`)
 }

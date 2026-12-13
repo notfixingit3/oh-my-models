@@ -1,6 +1,12 @@
 import * as p from '@clack/prompts'
 import pc from 'picocolors'
-import { loadConfig, setAgentModel, writeConfig, createInitialConfig, getAllAgents } from '../config/editor'
+import {
+  loadConfig,
+  setAgentModel,
+  writeConfig,
+  createInitialConfig,
+  getAllAgents,
+} from '../config/editor'
 import { findNearestConfig, getDefaultProjectConfigPath } from '../config/finder'
 import { getPreset, listPresets } from '../presets'
 import { KNOWN_AGENTS } from '../presets'
@@ -25,7 +31,7 @@ export async function runInteractiveSelect() {
   const currentAgents = found ? getAllAgents(loadConfig(found)) : {}
 
   const agentOptions = [
-    ...KNOWN_AGENTS.map((name) => ({
+    ...KNOWN_AGENTS.map(name => ({
       value: name,
       label: name,
       hint: currentAgents[name] ? `current: ${currentAgents[name]}` : 'not set',
@@ -75,7 +81,7 @@ export async function runInteractiveSelect() {
   let chosenModel: string | undefined
 
   if (approach === 'preset') {
-    const presetOptions = listPresets().map((p) => ({
+    const presetOptions = listPresets().map(p => ({
       value: p.name,
       label: p.name,
       hint: p.description.slice(0, 60) + (p.description.length > 60 ? '...' : ''),
@@ -104,7 +110,11 @@ export async function runInteractiveSelect() {
     // Curated list of commonly excellent models in 2026
     const commonModels = [
       { value: 'anthropic/claude-opus-4-7', label: 'Claude Opus 4.7', hint: 'Best reasoning' },
-      { value: 'anthropic/claude-sonnet-4-6', label: 'Claude Sonnet 4.6', hint: 'Excellent balance' },
+      {
+        value: 'anthropic/claude-sonnet-4-6',
+        label: 'Claude Sonnet 4.6',
+        hint: 'Excellent balance',
+      },
       { value: 'openai/gpt-5.5', label: 'GPT-5.5', hint: 'Strong all-rounder' },
       { value: 'openai/gpt-5', label: 'GPT-5', hint: 'Great coding' },
       { value: 'google/gemini-3-pro', label: 'Gemini 3 Pro', hint: 'Long context' },
@@ -128,8 +138,9 @@ export async function runInteractiveSelect() {
     const manual = await p.text({
       message: 'Enter the full model string',
       placeholder: 'anthropic/claude-sonnet-4-6',
-      validate: (value) => {
-        if (!value || !value.includes('/')) return 'Model should usually be in provider/model format'
+      validate: value => {
+        if (!value || !value.includes('/'))
+          return 'Model should usually be in provider/model format'
       },
     })
     if (p.isCancel(manual)) {
@@ -167,7 +178,7 @@ export async function runInteractiveSelect() {
       const backupPattern = `${config.path}.bak.*`
       p.note(
         `A timestamped backup of your previous config was automatically created.\n` +
-        `You can find it with: ${pc.dim(backupPattern)}`,
+          `You can find it with: ${pc.dim(backupPattern)}`,
         pc.yellow('Safety Backup Created')
       )
     } else {
@@ -180,10 +191,17 @@ export async function runInteractiveSelect() {
     p.note(`Created new config at ${target}`, 'Info')
 
     // Re-load and set
-    const newConfig = loadConfig({ path: target, basename: 'oh-my-openagent.jsonc', isLegacy: false, isProject: true } as any)
+    const newConfig = loadConfig({
+      path: target,
+      basename: 'oh-my-openagent.jsonc',
+      isLegacy: false,
+      isProject: true,
+    } as any)
     const result = setAgentModel(newConfig, agentName, chosenModel)
     writeConfig(target, result.newRaw)
 
-    p.outro(`Done! ${pc.cyan(agentName)} is now using ${pc.magenta(chosenModel)} (new config created)`)
+    p.outro(
+      `Done! ${pc.cyan(agentName)} is now using ${pc.magenta(chosenModel)} (new config created)`
+    )
   }
 }

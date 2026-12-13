@@ -91,7 +91,8 @@ export const PRESETS: Record<string, Preset> = {
 
   mixed: {
     name: 'mixed',
-    description: 'Smart role-based allocation. Expensive brains for hard problems, fast models for research.',
+    description:
+      'Smart role-based allocation. Expensive brains for hard problems, fast models for research.',
     models: {
       sisyphus: 'anthropic/claude-opus-4-7',
       hephaestus: 'anthropic/claude-sonnet-4-6',

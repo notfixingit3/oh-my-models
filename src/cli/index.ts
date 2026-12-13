@@ -22,7 +22,9 @@ let pkgVersion = '0.1.0'
 try {
   // Bun has excellent static import for JSON
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const pkg: any = await import('../../package.json', { with: { type: 'json' } } as any).then((m: any) => m.default ?? m)
+  const pkg: any = await import('../../package.json', { with: { type: 'json' } } as any).then(
+    (m: any) => m.default ?? m
+  )
   pkgVersion = pkg.version ?? pkgVersion
 } catch {
   // During tsc emit or certain environments the import may fail — we fall back gracefully
@@ -38,7 +40,7 @@ program
   )
   .version(pkgVersion, '-v, --version', 'output the current version')
   .configureOutput({
-    writeErr: (str) => process.stderr.write(colors.error(str)),
+    writeErr: str => process.stderr.write(colors.error(str)),
   })
 
 // Primary commands
@@ -47,11 +49,13 @@ program
   .alias('status')
   .description('Show a beautiful table of all agents and their current models')
   .option('--json', 'output as JSON (for scripting)')
-  .action((opts) => listCommand(opts))
+  .action(opts => listCommand(opts))
 
 program
   .command('set [agent] [model]')
-  .description('Set the model for a specific agent. If no arguments are given, launches an interactive picker.')
+  .description(
+    'Set the model for a specific agent. If no arguments are given, launches an interactive picker.'
+  )
   .action((agent, model) => {
     if (agent && model) {
       setCommand(agent, model)
@@ -93,12 +97,24 @@ program.action(() => {
   console.log(colors.dim('Lightweight model management for oh-my-openagent'))
   console.log()
   console.log('Common commands:')
-  console.log(`  ${colors.primary('oh-my-models list')}            ${colors.dim('# View current agent models')}`)
-  console.log(`  ${colors.primary('oh-my-models select')}          ${colors.dim('# Interactive agent + model picker')}`)
-  console.log(`  ${colors.primary('oh-my-models use mixed')}       ${colors.dim('# Apply a smart preset')}`)
-  console.log(`  ${colors.primary('oh-my-models set [agent] [model]')} ${colors.dim('# Direct set, or interactive if no args')}`)
+  console.log(
+    `  ${colors.primary('oh-my-models list')}            ${colors.dim('# View current agent models')}`
+  )
+  console.log(
+    `  ${colors.primary('oh-my-models select')}          ${colors.dim('# Interactive agent + model picker')}`
+  )
+  console.log(
+    `  ${colors.primary('oh-my-models use mixed')}       ${colors.dim('# Apply a smart preset')}`
+  )
+  console.log(
+    `  ${colors.primary('oh-my-models set [agent] [model]')} ${colors.dim('# Direct set, or interactive if no args')}`
+  )
   console.log()
-  console.log(colors.dim('For the richest experience (live model search + smart recs), use the plugin inside OpenCode.'))
+  console.log(
+    colors.dim(
+      'For the richest experience (live model search + smart recs), use the plugin inside OpenCode.'
+    )
+  )
   console.log(colors.dim('Run "oh-my-models --help" for all options.'))
 })
 

@@ -18,10 +18,10 @@ export interface FoundConfig {
  * All candidate filenames in preference order (canonical before legacy, .jsonc before .json).
  */
 const CANDIDATES: Array<{ basename: string; isLegacy: boolean }> = [
-  { basename: CANONICAL_BASENAME,      isLegacy: false },
+  { basename: CANONICAL_BASENAME, isLegacy: false },
   { basename: CANONICAL_BASENAME_JSON, isLegacy: false },
-  { basename: LEGACY_BASENAME,         isLegacy: true  },
-  { basename: LEGACY_BASENAME_JSON,    isLegacy: true  },
+  { basename: LEGACY_BASENAME, isLegacy: true },
+  { basename: LEGACY_BASENAME_JSON, isLegacy: true },
 ]
 
 /**
@@ -101,7 +101,8 @@ export function getDefaultProjectConfigPath(startDir: string = process.cwd()): s
  * Check if a directory looks like the root of an OpenCode/oh-my-openagent project.
  */
 export function looksLikeProject(dir: string): boolean {
-  const hasOpencodeJson = existsSync(join(dir, 'opencode.json')) || existsSync(join(dir, 'opencode.jsonc'))
+  const hasOpencodeJson =
+    existsSync(join(dir, 'opencode.json')) || existsSync(join(dir, 'opencode.jsonc'))
   const hasOmoConfig = CANDIDATES.some(({ basename }) =>
     existsSync(join(dir, '.opencode', basename))
   )

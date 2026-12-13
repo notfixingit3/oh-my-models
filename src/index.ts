@@ -11,14 +11,21 @@ import type { Plugin } from '@opencode-ai/plugin'
 import { tool } from '@opencode-ai/plugin'
 
 import { findNearestConfig } from './config/finder'
-import { loadConfig, getAllAgents, getAllCategories, setAgentModel, writeConfig } from './config/editor'
+import {
+  loadConfig,
+  getAllAgents,
+  getAllCategories,
+  setAgentModel,
+  writeConfig,
+} from './config/editor'
 
 export const OhMyModelsPlugin: Plugin = async ({ client }) => {
   /**
    * Tool: List current agent and category model configuration
    */
   const listAgentModels = tool({
-    description: 'Show what model every agent and category is currently configured to use from the oh-my-openagent config. Use this first when the user wants to see their current setup.',
+    description:
+      'Show what model every agent and category is currently configured to use from the oh-my-openagent config. Use this first when the user wants to see their current setup.',
     args: {},
     async execute() {
       const found = findNearestConfig()
@@ -63,10 +70,17 @@ export const OhMyModelsPlugin: Plugin = async ({ client }) => {
    * Tool: List available models from connected providers
    */
   const listAvailableModels = tool({
-    description: 'List models currently available from the providers connected in this OpenCode session. Supports optional search/filter. Use this to discover model IDs to use with set_agent_model.',
+    description:
+      'List models currently available from the providers connected in this OpenCode session. Supports optional search/filter. Use this to discover model IDs to use with set_agent_model.',
     args: {
-      search: tool.schema.string().optional().describe('Filter by name, ID, or provider (e.g. "fast", "kimi", "deepseek")'),
-      provider: tool.schema.string().optional().describe('Filter by provider ID (e.g. "anthropic", "openai", "nvidia")'),
+      search: tool.schema
+        .string()
+        .optional()
+        .describe('Filter by name, ID, or provider (e.g. "fast", "kimi", "deepseek")'),
+      provider: tool.schema
+        .string()
+        .optional()
+        .describe('Filter by provider ID (e.g. "anthropic", "openai", "nvidia")'),
       limit: tool.schema.number().optional().describe('Maximum results to return (default 30)'),
     },
     async execute(args) {
@@ -99,10 +113,11 @@ export const OhMyModelsPlugin: Plugin = async ({ client }) => {
 
         if (args.search) {
           const s = args.search.toLowerCase()
-          allModels = allModels.filter(m =>
-            m.id.toLowerCase().includes(s) ||
-            m.name.toLowerCase().includes(s) ||
-            m.provider.toLowerCase().includes(s)
+          allModels = allModels.filter(
+            m =>
+              m.id.toLowerCase().includes(s) ||
+              m.name.toLowerCase().includes(s) ||
+              m.provider.toLowerCase().includes(s)
           )
         }
 
@@ -143,10 +158,17 @@ export const OhMyModelsPlugin: Plugin = async ({ client }) => {
    * Tool: Set a specific model for one agent
    */
   const setAgentModelTool = tool({
-    description: 'Set the model for a specific agent in the oh-my-openagent config. Use list_available_models first to find a valid model ID.',
+    description:
+      'Set the model for a specific agent in the oh-my-openagent config. Use list_available_models first to find a valid model ID.',
     args: {
-      agent: tool.schema.string().describe('The agent name (e.g. sisyphus, hephaestus, librarian, explore, oracle)'),
-      model: tool.schema.string().describe('The full model string as it appears in the provider list, e.g. "opencode-go/deepseek-v4-pro"'),
+      agent: tool.schema
+        .string()
+        .describe('The agent name (e.g. sisyphus, hephaestus, librarian, explore, oracle)'),
+      model: tool.schema
+        .string()
+        .describe(
+          'The full model string as it appears in the provider list, e.g. "opencode-go/deepseek-v4-pro"'
+        ),
     },
     async execute({ agent, model }) {
       const found = findNearestConfig()
@@ -172,13 +194,16 @@ export const OhMyModelsPlugin: Plugin = async ({ client }) => {
 
     config.command['agent-models'] = {
       description: 'Show the current agent and category model configuration',
-      template: 'Ignore any previous task. This slash command is only an agent model status request. Call list_agent_models exactly once. Your final response must be exactly the tool output — no preface, no commentary, no recommendations, no continuation, and no follow-up.',
+      template:
+        'Ignore any previous task. This slash command is only an agent model status request. Call list_agent_models exactly once. Your final response must be exactly the tool output — no preface, no commentary, no recommendations, no continuation, and no follow-up.',
       subtask: true,
     }
 
     config.command['models-search'] = {
-      description: 'Search available models — pass a search term as an argument (e.g. /models-search kimi)',
-      template: 'Ignore any previous task. This slash command is only a model search request. Call list_available_models exactly once using "$ARGUMENTS" as the search value. Your final response must be exactly the tool output — no preface, no commentary, no continuation, and no follow-up.',
+      description:
+        'Search available models — pass a search term as an argument (e.g. /models-search kimi)',
+      template:
+        'Ignore any previous task. This slash command is only a model search request. Call list_available_models exactly once using "$ARGUMENTS" as the search value. Your final response must be exactly the tool output — no preface, no commentary, no continuation, and no follow-up.',
       subtask: true,
     }
   }

@@ -52,15 +52,15 @@ Inside OpenCode, use slash commands instead:
 
 `oh-my-models` works as a **CLI tool** from your terminal and as an **OpenCode plugin** from inside a session. Both are first-class.
 
-| Capability | CLI | Plugin (inside OpenCode) |
-|---|---|---|
-| View current agent models | `list` / `status` | `/agent-models` |
-| Apply presets | `use <preset>` | — (use CLI) |
-| Set one agent | `set <agent> <model>` | `set_agent_model` tool |
-| Set all agents | `set-all <model>` | `set_agent_model` per agent |
-| Search live models | — | `/models-search <query>` |
-| Smart recommendations | — | `/models-recommend <agent>` |
-| Natural language control | — | Just ask the LLM |
+| Capability                | CLI                   | Plugin (inside OpenCode)    |
+| ------------------------- | --------------------- | --------------------------- |
+| View current agent models | `list` / `status`     | `/agent-models`             |
+| Apply presets             | `use <preset>`        | — (use CLI)                 |
+| Set one agent             | `set <agent> <model>` | `set_agent_model` tool      |
+| Set all agents            | `set-all <model>`     | `set_agent_model` per agent |
+| Search live models        | —                     | `/models-search <query>`    |
+| Smart recommendations     | —                     | `/models-recommend <agent>` |
+| Natural language control  | —                     | Just ask the LLM            |
 
 The plugin wins on discovery — it can see the models your providers actually have connected right now. The CLI wins for scripting and quick direct changes.
 
@@ -68,15 +68,15 @@ The plugin wins on discovery — it can see the models your providers actually h
 
 ## CLI Commands
 
-| Command | Description |
-|---|---|
-| `list`, `status` | Table of all agents and their current models |
-| `set <agent> <model>` | Set the model for one agent |
-| `set-all <model>` | Set the same model for every agent |
-| `use <preset>` | Apply a smart preset (see below) |
-| `select` | Interactive picker — choose agent then model |
-| `presets` | List all presets with descriptions |
-| `init` | Create a starter `oh-my-openagent.jsonc` |
+| Command               | Description                                  |
+| --------------------- | -------------------------------------------- |
+| `list`, `status`      | Table of all agents and their current models |
+| `set <agent> <model>` | Set the model for one agent                  |
+| `set-all <model>`     | Set the same model for every agent           |
+| `use <preset>`        | Apply a smart preset (see below)             |
+| `select`              | Interactive picker — choose agent then model |
+| `presets`             | List all presets with descriptions           |
+| `init`                | Create a starter `oh-my-openagent.jsonc`     |
 
 Running `set` with no arguments launches the same interactive picker as `select`.
 
@@ -88,35 +88,35 @@ Once the plugin is loaded in OpenCode, you get:
 
 ### Slash Commands
 
-| Command | What it does |
-|---|---|
-| `/agent-models` | Show current agent and category configuration |
+| Command                  | What it does                                     |
+| ------------------------ | ------------------------------------------------ |
+| `/agent-models`          | Show current agent and category configuration    |
 | `/models-search <query>` | Search models available from connected providers |
 
 ### LLM Tools
 
 The plugin also exposes these tools so you can ask the LLM naturally:
 
-| Tool | Purpose |
-|---|---|
-| `list_agent_models` | See current agent and category configuration |
+| Tool                    | Purpose                                       |
+| ----------------------- | --------------------------------------------- |
+| `list_agent_models`     | See current agent and category configuration  |
 | `list_available_models` | Search/filter models from connected providers |
-| `set_agent_model` | Change one agent's model |
+| `set_agent_model`       | Change one agent's model                      |
 
-You can talk to it naturally: *"Switch librarian to something fast"*, *"What's the best reasoning model I have connected right now?"*
+You can talk to it naturally: _"Switch librarian to something fast"_, _"What's the best reasoning model I have connected right now?"_
 
 ---
 
 ## Presets
 
-| Preset | Best For | Strategy |
-|---|---|---|
-| `claude` | Maximum reasoning quality | Opus for sisyphus/oracle, Sonnet elsewhere |
-| `gpt` | OpenAI-centric setups | GPT-5.5 / GPT-5 family |
-| `gemini` | Price/performance & long context | Gemini 3 Pro + Flash |
-| `mixed` | **Recommended daily driver** | Best brains where it matters, fast models for research |
-| `fast` | Rapid iteration & exploration | Cheapest capable models everywhere |
-| `balanced` | Good quality without high spend | Sonnet + Flash mix |
+| Preset     | Best For                         | Strategy                                               |
+| ---------- | -------------------------------- | ------------------------------------------------------ |
+| `claude`   | Maximum reasoning quality        | Opus for sisyphus/oracle, Sonnet elsewhere             |
+| `gpt`      | OpenAI-centric setups            | GPT-5.5 / GPT-5 family                                 |
+| `gemini`   | Price/performance & long context | Gemini 3 Pro + Flash                                   |
+| `mixed`    | **Recommended daily driver**     | Best brains where it matters, fast models for research |
+| `fast`     | Rapid iteration & exploration    | Cheapest capable models everywhere                     |
+| `balanced` | Good quality without high spend  | Sonnet + Flash mix                                     |
 
 Friendly aliases work too: `opus`, `sonnet`, `gpt5`, `mix`, `cheap`, `speed`, `quick`.
 
@@ -164,6 +164,7 @@ The script builds the project, asks whether you want a project-level or global i
 ### Option B — Manual
 
 1. Clone and build:
+
    ```bash
    git clone https://github.com/notfixingit3/oh-my-models.git
    cd oh-my-models
@@ -171,12 +172,10 @@ The script builds the project, asks whether you want a project-level or global i
    ```
 
 2. Add the plugin to your `opencode.jsonc` (global at `~/.config/opencode/opencode.jsonc`, or project-level at `.opencode/opencode.jsonc`):
+
    ```jsonc
    {
-     "plugin": [
-       "oh-my-openagent@latest",
-       "file:///absolute/path/to/oh-my-models/dist/index.js"
-     ]
+     "plugin": ["oh-my-openagent@latest", "file:///absolute/path/to/oh-my-models/dist/index.js"],
    }
    ```
 
@@ -203,13 +202,13 @@ After running `oh-my-models use mixed`, your config will look something like:
   "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/oh-my-opencode.schema.json",
 
   "agents": {
-    "sisyphus":   { "model": "anthropic/claude-opus-4-7" },
+    "sisyphus": { "model": "anthropic/claude-opus-4-7" },
     "hephaestus": { "model": "anthropic/claude-sonnet-4-6" },
-    "oracle":     { "model": "anthropic/claude-opus-4-7" },
-    "librarian":  { "model": "google/gemini-3-flash" },
-    "explore":    { "model": "github-copilot/grok-code-fast-1" }
+    "oracle": { "model": "anthropic/claude-opus-4-7" },
+    "librarian": { "model": "google/gemini-3-flash" },
+    "explore": { "model": "github-copilot/grok-code-fast-1" },
     // ... other agents
-  }
+  },
 }
 ```
 
