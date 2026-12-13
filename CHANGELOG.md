@@ -5,6 +5,21 @@ All notable changes to oh-my-models will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.3] - 2026-12-12
+
+### Changed
+
+- Dependencies updated within their semver ranges (`@clack/prompts` 1.9.0, `@opencode-ai/plugin` 1.19.6, `typescript-eslint` 8.75.0, and others)
+- `@types/bun` bumped to 1.4.5 and `prettier` to 3.10.2; CI uses `actions/checkout@v7`
+- Added `overrides` in `package.json` for `brace-expansion` (^1.1.22), `zod` (4.6.7), `effect` (4.0.0-beta.107) and `toml` (^4.2.0)
+- `bun audit` findings reduced from 29 (1 critical, 22 high, 6 moderate) to 3 (1 critical, 2 high), all in `cross-spawn`
+- Whole codebase reformatted with prettier 3.10.2
+
+### Fixed
+
+- Removed unused `catch` binding in `src/config/editor.ts` that made `bun run lint` fail
+- CI: lint failures now block the workflow (`continue-on-error` removed) and test failures are no longer swallowed
+
 ## [0.1.2] - 2026-05-29
 
 ### Added
