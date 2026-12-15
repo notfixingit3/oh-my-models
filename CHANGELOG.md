@@ -5,6 +5,13 @@ All notable changes to oh-my-models will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- `@types/node` bumped from 22.x to 24.x (matches Node 24 LTS) instead of 26 (Dependabot #2), so typings don't expose APIs missing on the supported runtime
+- Dependabot now ignores `@types/node` major bumps (stay on the Node 24 LTS line until the next LTS)
+
 ## [0.1.3] - 2026-12-12
 
 ### Changed
