@@ -89,3 +89,7 @@ See the **Beta Testing** section in the README for full details and examples.
 Thanks for helping keep the mystery alive! 🐾
 
 Scooby-Dooby-Doo!
+
+## TypeScript toolchain
+
+`bun run typecheck` uses the native TypeScript 7 compiler (`@typescript/native` alias). The `typescript` dev dependency is aliased to `@typescript/typescript6` so that typescript-eslint, which needs the TS 6 programmatic API, keeps working. Do not replace the alias with `typescript@^7` until typescript-eslint supports it.

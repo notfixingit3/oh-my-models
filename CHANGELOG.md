@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- TypeScript bumped to 7.0 (Dependabot #7). `tsc` (typecheck) now runs the native TS 7 compiler via the `@typescript/native` alias; `typescript` is aliased to `@typescript/typescript6` (TS 6 API) because typescript-eslint does not yet support TS 7 (peer range `<6.1.0`) and TS 7.0 ships no programmatic API. Revisit once typescript-eslint supports TS >=7.1. Dev tooling only; no stored data or config formats changed
 - `@types/node` bumped from 22.x to 24.x (matches Node 24 LTS) instead of 26 (Dependabot #2), so typings don't expose APIs missing on the supported runtime
 - Dependabot now ignores `@types/node` major bumps (stay on the Node 24 LTS line until the next LTS)
 
